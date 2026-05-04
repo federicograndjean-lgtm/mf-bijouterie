@@ -1,0 +1,216 @@
+/* --- Variables y Configuración --- */
+:root {
+    --fondo: #ffffff;
+    --texto: #1a1a2e;
+    --tarjeta: #f4f4f9;
+    --primario: #e94560;
+}
+
+.modo-oscuro {
+    --fondo: #121212;
+    --texto: #ffffff;
+    --tarjeta: #1a1a1a;
+    --primario: #d4af37;
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
+    transition: 0.3s;
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* --- Navegación --- */
+.navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    background: var(--tarjeta);
+    gap: 30px;
+}
+
+.logo-img {
+    height: 180px;
+    width: auto;
+    filter: drop-shadow(0px 0px 8px rgba(212, 175, 55, 0.4));
+    transition: transform 0.4s ease;
+    z-index: 10;
+}
+
+.logo-img:hover {
+    transform: scale(1.08);
+}
+
+/* --- El Slider Central --- */
+.slider-barra {
+    width: 85%;
+    height: 180px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    border: 1px solid var(--primario);
+}
+
+.slider-track {
+    display: flex;
+    width: max-content; 
+    animation: scroll-mf 20s linear infinite;
+}
+
+.slider-track img {
+    height: 150px;
+    width: auto;
+    margin: 0 40px;
+    object-fit: contain;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
+    transition: transform 0.3s;
+}
+
+@keyframes scroll-mf {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.slider-barra:hover .slider-track {
+    animation-play-state: paused;
+}
+
+/* --- Sección Hero (Título y Botón) --- */
+.hero {
+    text-align: center;
+    padding: 120px 20px 60px 20px;
+}
+
+.hero h1 {
+    color: var(--primario);
+    font-size: 4.5rem;
+    margin-bottom: 30px;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    background-color: #25d366;
+    color: white;
+    padding: 20px 45px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.3rem;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+
+.btn-whatsapp:hover {
+    transform: scale(1.1);
+    box-shadow: 0 20px 40px rgba(37, 211, 102, 0.6);
+}
+
+/* --- Sección de Productos --- */
+.productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 80px 20px;
+}
+
+.caja {
+    background: var(--tarjeta);
+    width: 350px;
+    border-radius: 20px;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: 0.4s;
+}
+
+.caja:hover {
+    transform: translateY(-15px);
+}
+
+.img-producto {
+    width: 100%;
+    height: 300px;
+    object-fit: cover; 
+    border-bottom: 4px solid var(--primario);
+}
+
+.caja h3 {
+    font-size: 1.5rem;
+    margin: 20px 0 10px 0;
+    color: var(--primario);
+}
+
+.caja p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+/* --- Botón Modo --- */
+#toggleModo {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--primario);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* --- NUEVO: Footer de Contacto (Centrado y Grande) --- */
+.contacto-final {
+    padding: 100px 20px; /* Mucho espacio para que destaque */
+    background-color: #000000;
+    border-top: 3px solid var(--primario);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.contenedor-contacto {
+    width: 100%;
+    max-width: 900px; /* Ancho para que el banner se vea imponente */
+    text-align: center;
+}
+
+.img-contacto-grande {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.img-contacto-grande:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.7);
+}
+
+.contacto-final p {
+    margin-top: 30px;
+    color: var(--primario);
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
